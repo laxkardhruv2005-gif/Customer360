@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer360 | Customer Churn Analysis</title>
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--ink:#202a35;--muted:#6b7785;--line:#e5e9ee;--blue:#3975a8;--blue2:#7ea6c7;--red:#c46d69;--green:#638b79}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:1180px;margin:28px auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;gap:16px}
+h1{font-size:25px;font-weight:650;letter-spacing:-.5px;margin:0 0 5px}
+.sub{color:var(--muted);font-size:13px}.tag{border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:5px;color:#526170;font-size:12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:7px}
+.kpi{padding:17px 19px}.label{font-size:12px;color:var(--muted);margin-bottom:9px}.value{font-size:27px;font-weight:650;letter-spacing:-.5px}.hint{font-size:11px;color:var(--muted);margin-top:5px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:16px}
+.panel{padding:18px 19px;min-width:0}.panel h2{font-size:15px;margin:0 0 3px;font-weight:650}.desc{font-size:11px;color:var(--muted);margin-bottom:17px}
+.legend{display:flex;gap:15px;font-size:11px;color:var(--muted);margin-bottom:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.row{display:grid;grid-template-columns:125px 1fr 65px;gap:10px;align-items:center;margin:13px 0;font-size:12px}
+.track{height:13px;background:#eef1f4;border-radius:2px;overflow:hidden;display:flex}.bar-no{background:var(--blue2)}.bar-yes{background:var(--red)}
+.num{text-align:right;color:#586574;font-variant-numeric:tabular-nums}
+.donut-wrap{display:flex;align-items:center;gap:26px;min-height:190px;justify-content:center}
+.donut{width:156px;height:156px;border-radius:50%;background:conic-gradient(var(--red) 0 26.54%,var(--blue2) 26.54% 100%);position:relative;flex:none}
+.donut:after{content:"";position:absolute;inset:24px;background:#fff;border-radius:50%}
+.donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:1;font-size:23px;font-weight:650}.donut-center small{font-size:10px;color:var(--muted);font-weight:400}
+.key{display:grid;gap:13px;font-size:12px}.keyline{display:flex;align-items:center;gap:8px}.swatch{width:9px;height:9px;border-radius:2px}
+.payment .row{grid-template-columns:160px 1fr 48px}.payment .track{height:12px}.single{height:100%;background:var(--blue)}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.insight{padding:13px;background:#f7f9fb;border:1px solid var(--line);border-radius:5px}
+.insight strong{display:block;font-size:19px;margin-bottom:4px}.insight span{font-size:11px;color:var(--muted)}
+footer{color:#87919c;font-size:10px;margin:14px 2px 0;display:flex;justify-content:space-between;gap:12px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.insights{grid-template-columns:1fr}.row{grid-template-columns:105px 1fr 48px}.payment .row{grid-template-columns:135px 1fr 42px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div><h1>Customer360 <span style="font-weight:400;color:#7b8792">/ Customer Churn Analysis</span></h1>
+ <div class="sub">IBM Telco Customer Churn · Customer overview and retention indicators</div></div>
+ <div class="tag">PROJECT ANALYSIS · 7,043 RECORDS</div>
+</header>
+<section class="kpis">
+ <div class="card kpi"><div class="label">TOTAL CUSTOMERS</div><div class="value">7,043</div><div class="hint">Customers in the analysed dataset</div></div>
+ <div class="card kpi"><div class="label">CHURNED CUSTOMERS</div><div class="value">1,869</div><div class="hint">26.54% of the customer base</div></div>
+ <div class="card kpi"><div class="label">CHURN RATE</div><div class="value">26.54%</div><div class="hint">Overall customer attrition</div></div>
+ <div class="card kpi"><div class="label">AVG. MONTHLY CHARGES</div><div class="value">$64.76</div><div class="hint">Across all customers</div></div>
+</section>
+<section class="grid">
+ <div class="panel">
+  <h2>Customer churn by contract</h2><div class="desc">Customer count split by churn status</div>
+  <div class="legend"><span><i class="dot" style="background:var(--blue2)"></i>Retained</span><span><i class="dot" style="background:var(--red)"></i>Churned</span></div>
+  <div class="row"><span>Month-to-month</span><div class="track"><div class="bar-no" style="width:57.0%"></div><div class="bar-yes" style="width:43.0%"></div></div><span class="num">3,875</span></div>
+  <div class="row"><span>One year</span><div class="track"><div class="bar-no" style="width:88.7%"></div><div class="bar-yes" style="width:11.3%"></div></div><span class="num">1,473</span></div>
+  <div class="row"><span>Two year</span><div class="track"><div class="bar-no" style="width:97.2%"></div><div class="bar-yes" style="width:2.8%"></div></div><span class="num">1,695</span></div>
+  <div class="desc" style="margin:17px 0 0">Month-to-month customers show the highest churn rate (42.71%).</div>
+ </div>
+ <div class="panel">
+  <h2>Churn distribution</h2><div class="desc">Share of retained and churned customers</div>
+  <div class="donut-wrap"><div class="donut"><div class="donut-center">26.54%<small>CHURN RATE</small></div></div>
+   <div class="key"><div class="keyline"><i class="swatch" style="background:var(--blue2)"></i><span>Retained <b>5,174</b></span></div><div class="keyline"><i class="swatch" style="background:var(--red)"></i><span>Churned <b>1,869</b></span></div></div>
+  </div>
+ </div>
+</section>
+<section class="grid">
+ <div class="panel payment">
+  <h2>Churn rate by payment method</h2><div class="desc">Percentage of customers who churned within each payment group</div>
+  <div class="row"><span>Electronic check</span><div class="track"><div class="single" style="width:90.58%"></div></div><span class="num">45.29%</span></div>
+  <div class="row"><span>Mailed check</span><div class="track"><div class="single" style="width:38.22%"></div></div><span class="num">19.11%</span></div>
+  <div class="row"><span>Bank transfer</span><div class="track"><div class="single" style="width:33.42%"></div></div><span class="num">16.71%</span></div>
+  <div class="row"><span>Credit card</span><div class="track"><div class="single" style="width:30.48%"></div></div><span class="num">15.24%</span></div>
+ </div>
+ <div class="panel">
+  <h2>Monthly charges comparison</h2><div class="desc">Average monthly charges by customer status</div>
+  <div class="row"><span>Churned</span><div class="track"><div class="single" style="width:93.05%;background:var(--red)"></div></div><span class="num">$74.44</span></div>
+  <div class="row"><span>Retained</span><div class="track"><div class="single" style="width:76.58%"></div></div><span class="num">$61.27</span></div>
+  <div class="desc" style="margin-top:18px">Churned customers have a higher average monthly charge in this dataset.</div>
+ </div>
+</section>
+<section class="panel">
+ <h2>Key observations</h2><div class="desc">Highlights from the SQL and exploratory analysis</div>
+ <div class="insights">
+  <div class="insight"><strong>42.71%</strong><span>Churn rate for month-to-month contracts</span></div>
+  <div class="insight"><strong>45.29%</strong><span>Churn rate for electronic-check customers</span></div>
+  <div class="insight"><strong>$13.17</strong><span>Higher average monthly charge among churned customers</span></div>
+ </div>
+</section>
+<footer><span>Source: IBM Telco Customer Churn dataset · Analysis snapshot</span><span>Customer360 · Data Analytics Project</span></footer>
+</div>
+</body>
+</html>
